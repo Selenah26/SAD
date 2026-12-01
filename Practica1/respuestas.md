@@ -60,10 +60,13 @@ En dos líneas: ¿qué se ve por la calle y qué NO se ve?
 
 ## Bloque C · Para la defensa (C4)
 
-Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red (el IDS) y qué ve el portero de la web? ¿Por
-qué hacen falta los dos?
+Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red (el IDS) y qué ve el portero de la web? ¿Por qué hacen falta los dos?
 
->
+>Suricata ve los paquetes que llegan a la IP pública y, si el tráfico va sin cifrar, puede detectar el patrón de la inyección en la URL y lanzar una alerta. Pero es un IDS: avisa y no bloquea, así que el ataque sigue su camino y la web responde 200.
+
+>WAF lee la petición HTTP completa (URL, parámetros, cabeceras) ya decodificada y en modo On, la bloquea con un 403 antes de que llegue a la tienda.
+
+>Hacen falta los dos por que se complementan: Suricata ve toda la red (pings, escaneos, fuerza bruta al SSH) y el WAF entiende y bloquea los ataques web pero solo ve HTTP. Juntos dan visibilidad en toda la red y protección precisa en la web.
 
 ## Bloque D · La nota del servidor (D0 y D4)
 
