@@ -76,4 +76,7 @@ Nota del análisis **antes** de bastionar (D0):
 
 Nota **después** (D4). ¿Por qué no llega a 100? ¿Significa que el servidor sigue inseguro? Comenta un aviso que siga saliendo.
 
->
+>Nota del servidor (hardening index): 62 / 100
+No llega a 100 porque Lynis revisa todo el sistema y yo solo he endurecido SSH, Fail2ban y Nginx; el resto son mejoras opcionales.
+No la nota es orientativa y lo importante ya está cubierto, lo que queda son mejoras extra.
+HTTP-6710, que pide HTTPS en Nginx; ahora se sirve por HTTP sin cifrar y arreglarlo exige un certificado TLS y el puerto 443, algo que va más allá de este bloque.
